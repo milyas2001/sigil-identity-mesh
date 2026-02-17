@@ -1,0 +1,21 @@
+[package]
+name = "tbit-validator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TBIT token validation library with delegation chain verification"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+ring = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+tbit-issuer = { path = "../tbit-issuer" }
+delegation-chain = { path = "../delegation-chain" }
