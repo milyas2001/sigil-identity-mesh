@@ -1,0 +1,115 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sigil-operator
+  labels:
+    app.kubernetes.io/name: sigil
+    app.kubernetes.io/component: rbac
+rules:
+  # CRD management
+  - apiGroups: ["sigil.mesh"]
+    resources: ["tbitpolicies", "delegationchains"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["sigil.mesh"]
+    resources: ["tbitpolicies/status", "delegationchains/status"]
+    verbs: ["get", "update", "patch"]
+
+  # Secret access for signing keys
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+    resourceNames: ["sigil-signing-keys", "sigil-api-keys"]
+
+  # ConfigMap for policy storage
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+
+  # Events for status reporting
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+
+  # Service discovery
+  - apiGroups: [""]
+    resources: ["services", "endpoints"]
+    verbs: ["get", "list", "watch"]
+
+  # Pod inspection (for SPIFFE ID validation)
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+
+  # ServiceAccount inspection
+  - apiGroups: [""]
+    resources: ["serviceaccounts"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: sigil-operator
+  labels:
+    app.kubernetes.io/name: sigil
+    app.kubernetes.io/component: rbac
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sigil-operator
+subjects:
+  - kind: ServiceAccount
+    name: sigil-operator
+    namespace: sigil-system
+---
+# Role for agents that need to request TBITs
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sigil-agent
+  labels:
+    app.kubernetes.io/name: sigil
+    app.kubernetes.io/component: rbac
+rules:
+  - apiGroups: ["sigil.mesh"]
+    resources: ["tbitpolicies"]
+    verbs: ["get", "list"]
+  - apiGroups: ["sigil.mesh"]
+    resources: ["delegationchains"]
+    verbs: ["get", "list", "create"]
+---
+# NetworkPolicy: restrict TBIT issuer access
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: tbit-issuer-policy
+  namespace: sigil-system
+  labels:
+    app.kubernetes.io/name: sigil
+spec:
+  podSelector:
+    matchLabels:
+      app: tbit-issuer
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 50051
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: sigil-system
+      ports:
+        - protocol: TCP
+          port: 8081
+    # DNS resolution
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
