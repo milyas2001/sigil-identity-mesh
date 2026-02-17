@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="24" fill="#0d1117"/>
+  <!-- Outer runic circle -->
+  <circle cx="60" cy="60" r="42" fill="none" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="60" cy="60" r="38" fill="none" stroke="#8b5cf6" stroke-width="0.8" opacity="0.25" stroke-dasharray="6 4"/>
+  <!-- Inner runic circle -->
+  <circle cx="60" cy="60" r="32" fill="none" stroke="#8b5cf6" stroke-width="1.2" opacity="0.5"/>
+  <!-- Runic marks on outer ring -->
+  <line x1="60" y1="18" x2="60" y2="24" stroke="#8b5cf6" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+  <line x1="60" y1="96" x2="60" y2="102" stroke="#8b5cf6" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+  <line x1="18" y1="60" x2="24" y2="60" stroke="#8b5cf6" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+  <line x1="96" y1="60" x2="102" y2="60" stroke="#8b5cf6" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+  <!-- Diagonal runic marks -->
+  <line x1="30" y1="30" x2="34" y2="34" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <line x1="86" y1="34" x2="90" y2="30" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <line x1="30" y1="90" x2="34" y2="86" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <line x1="86" y1="86" x2="90" y2="90" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <!-- Key symbol - head (circle) -->
+  <circle cx="60" cy="48" r="10" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+  <!-- Key symbol - inner keyhole dot -->
+  <circle cx="60" cy="47" r="3" fill="#8b5cf6"/>
+  <!-- Key symbol - shaft -->
+  <line x1="60" y1="58" x2="60" y2="82" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Key symbol - teeth -->
+  <line x1="60" y1="72" x2="68" y2="72" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="60" y1="78" x2="66" y2="78" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Key bottom notch -->
+  <line x1="60" y1="82" x2="65" y2="82" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Glow effect behind key head -->
+  <circle cx="60" cy="48" r="16" fill="#8b5cf6" opacity="0.08"/>
+  <circle cx="60" cy="48" r="22" fill="#8b5cf6" opacity="0.04"/>
+  <!-- Small decorative dots on inner circle -->
+  <circle cx="60" cy="28" r="2" fill="#8b5cf6" opacity="0.7"/>
+  <circle cx="60" cy="92" r="2" fill="#8b5cf6" opacity="0.7"/>
+  <circle cx="28" cy="60" r="2" fill="#8b5cf6" opacity="0.7"/>
+  <circle cx="92" cy="60" r="2" fill="#8b5cf6" opacity="0.7"/>
+</svg>
