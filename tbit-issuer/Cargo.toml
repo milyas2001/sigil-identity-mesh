@@ -1,0 +1,33 @@
+[package]
+name = "tbit-issuer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TBIT token issuer with Ed25519 signing and gRPC service"
+
+[[bin]]
+name = "tbit-issuer"
+path = "src/main.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+ring = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true }
+tonic = { workspace = true }
+prost = { workspace = true }
+
+tbit-validator = { path = "../tbit-validator" }
+delegation-chain = { path = "../delegation-chain" }
+audit-ledger = { path = "../audit-ledger" }
+
+[build-dependencies]
+tonic-build = "0.12"
