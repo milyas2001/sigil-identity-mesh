@@ -1,0 +1,49 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Go
+policy-engine/policy-engine
+*.exe
+*.test
+*.out
+
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.vite/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p8
+signing-keys/
+
+# Build artifacts
+*.wasm
+*.o
+*.a
+
+# Docker
+.dockerignore
+
+# Coverage
+coverage/
+*.lcov
+tarpaulin-report.html
+
+# Logs
+*.log
